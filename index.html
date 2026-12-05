@@ -1015,7 +1015,7 @@
             <p class="text-xs text-slate-500 mt-1 mb-4">Masukkan PIN Staff Teenage Shoes untuk mengelola pesanan.</p>
             
             <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" placeholder="••••" onkeyup="if(event.key==='Enter') verifyAdminPin()" class="w-full text-center tracking-[0.5em] font-mono text-xl font-bold py-2.5 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-2">
-            <p class="text-[11px] text-slate-400 mb-4">PIN Default: <span class="font-mono font-bold text-slate-600"></span></p>
+            <p class="text-[11px] text-slate-400 mb-4">PIN Default: <span class="font-mono font-bold text-slate-600">1234</span></p>
             
             <div class="flex gap-2">
                 <button type="button" onclick="closeModal('admin-login-modal')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors">Batal</button>
@@ -1983,6 +1983,22 @@
             return cleaned;
         }
 
+        function generateNextOrderId() {
+            let maxSeq = 0;
+            orders.forEach(o => {
+                const match = String(o.id || '').match(/^TS-(\d+)$/i);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    // Hanya hitung nomor urut berurutan (di bawah 100000 agar tidak bentrok dengan format acak lama jika ada)
+                    if (!isNaN(num) && num < 100000 && num > maxSeq) {
+                        maxSeq = num;
+                    }
+                }
+            });
+            const nextNum = maxSeq + 1;
+            return 'TS-' + String(nextNum).padStart(5, '0');
+        }
+
         async function submitOrder() {
             const name = document.getElementById('cust-name').value.trim();
             const waRaw = document.getElementById('cust-wa').value.trim();
@@ -1997,7 +2013,7 @@
             if (deliveryType === 'pickup' && !address) return showToast('Mohon isi alamat lengkap untuk penjemputan kurir.', 'error');
             if (!uploadedProofBase64) return showToast('Wajib upload foto bukti pembayaran (QRIS / Transfer)!', 'error');
 
-            const newId = 'TS-' + Math.floor(100000 + Math.random() * 899999);
+            let newId = generateNextOrderId();
             const now = new Date();
             const timeStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
@@ -2027,10 +2043,15 @@
             persistLocalState();
             showToast('Mengunggah bukti pembayaran ke Google Drive...', 'info');
             const saveRes = await postToGoogleSheets('createOrder', newOrder);
+            if (saveRes && saveRes.id && saveRes.id !== newId) {
+                newOrder.id = saveRes.id;
+                newId = saveRes.id;
+                currentTrackedOrderId = newId;
+            }
             if (saveRes && saveRes.paymentProofUrl && saveRes.paymentProofUrl.startsWith('http')) {
                 newOrder.paymentProof = saveRes.paymentProofUrl;
-                persistLocalState();
             }
+            persistLocalState();
 
             // Reset Form
             document.getElementById('cust-name').value = '';
