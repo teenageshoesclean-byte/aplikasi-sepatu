@@ -171,7 +171,7 @@
                         <div class="mt-4 bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-xs font-bold text-emerald-900"><i class="fa-solid fa-basket-shopping mr-1.5 text-emerald-600"></i>Daftar Paket Dipilih</span>
-                                <span id="selected-cart-total-qty" class="text-[11px] font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">1 Item</span>
+                                <span id="selected-cart-total-qty" class="text-[11px] font-extrabold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">0 Item</span>
                             </div>
                             <div id="selected-cart-list" class="space-y-1.5"></div>
                         </div>
@@ -261,14 +261,11 @@
                         <!-- Ringkasan Harga -->
                         <div class="bg-slate-50 rounded-xl p-4 mb-5 border border-slate-200/70 space-y-2">
                             <div id="summary-items-breakdown" class="space-y-1.5">
-                                <div class="flex justify-between text-xs sm:text-sm text-slate-600">
-                                    <span>Deep Clean (3 Hari) (1x)</span>
-                                    <span class="font-medium text-slate-800">Rp 45.000</span>
-                                </div>
+                                <p class="text-xs text-slate-400 italic">Belum ada paket treatment yang dipilih.</p>
                             </div>
                             <div class="flex justify-between text-xs sm:text-sm text-slate-600 pt-1.5 border-t border-slate-200/60">
                                 <span>Biaya Antar-Jemput</span>
-                                <span id="summary-delivery-price" class="font-medium text-slate-800">Rp 10.000</span>
+                                <span id="summary-delivery-price" class="font-medium text-slate-800">Rp 0</span>
                             </div>
                             <div id="summary-range-note" class="hidden text-[11px] text-amber-900 bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2">
                                 <div class="flex items-start gap-2">
@@ -284,7 +281,7 @@
                             </div>
                             <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
                                 <span class="text-sm font-bold text-slate-800">Total Pembayaran</span>
-                                <span id="summary-total" class="font-display text-lg sm:text-xl font-extrabold text-emerald-600">Rp 55.000</span>
+                                <span id="summary-total" class="font-display text-lg sm:text-xl font-extrabold text-emerald-600">Rp 0</span>
                             </div>
                         </div>
 
@@ -436,18 +433,13 @@
             <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-xs border border-slate-200/80">
                 <div class="max-w-xl mx-auto text-center mb-6">
                     <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Live Monitoring Pengerjaan Sepatu</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan Kode Order kamu atau pilih dari daftar pesanan aktif di bawah.</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan Kode Order (Nomor Tiket) kamu di bawah ini untuk melihat detail &amp; progres pengerjaan.</p>
                     
                     <div class="mt-4 flex flex-col sm:flex-row gap-2">
-                        <input type="text" id="search-order-input" placeholder="Masukkan Kode Order (misal: TS-123456)..." class="flex-grow px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="text" id="search-order-input" placeholder="Masukkan Nomor Tiket (misal: TS-00001)..." onkeydown="if(event.key==='Enter') searchOrder()" class="flex-grow px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         <button onclick="searchOrder()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition-colors shrink-0">
                             <i class="fa-solid fa-magnifying-glass mr-1.5"></i>Lacak
                         </button>
-                    </div>
-
-                    <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
-                        <span class="text-slate-400">Pesanan Terbaru:</span>
-                        <div id="recent-order-pills" class="flex flex-wrap justify-center gap-1.5"></div>
                     </div>
                 </div>
 
@@ -475,7 +467,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Kode Order (Opsional)</label>
-                            <input type="text" id="rev-order-id" placeholder="Contoh: TS-123456" oninput="prefillReviewByOrderId(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="rev-order-id" placeholder="Contoh: TS-00001" oninput="prefillReviewByOrderId(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nama Lengkap *</label>
@@ -1005,8 +997,8 @@
                     <a href="https://wa.me/6285190321310" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 font-medium transition-colors">
                         <i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i>0851-9032-1310
                     </a>
-                    <button type="button" id="footer-admin-btn" onclick="openAdminLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-600 hover:text-slate-900 font-semibold transition-colors cursor-pointer touch-manipulation" title="Akses Internal Workshop">
-                        <i class="fa-solid fa-lock text-[10px]"></i><span>Workshop Staff</span>
+                    <button type="button" id="footer-admin-btn" onclick="openAdminLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-600 hover:text-slate-900 font-semibold transition-colors cursor-pointer touch-manipulation" title="Akses Internal IT Teenage Shoes">
+                        <i class="fa-solid fa-lock text-[10px]"></i><span>IT Teenage Shoes</span>
                     </button>
                 </div>
             </div>
@@ -1022,8 +1014,7 @@
             <h3 class="font-display font-bold text-lg text-slate-900">Akses Internal Workshop</h3>
             <p class="text-xs text-slate-500 mt-1 mb-4">Masukkan PIN Staff Teenage Shoes untuk mengelola pesanan.</p>
             
-            <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-xl font-bold py-2.5 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-2">
-            <p class="text-[11px] text-slate-400 mb-4">PIN Default: <span class="font-mono font-bold text-slate-600"></span></p>
+            <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] font-mono text-xl font-bold py-2.5 px-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-4">
             
             <div class="flex gap-2">
                 <button type="button" onclick="closeModal('admin-login-modal')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors">Batal</button>
@@ -1067,7 +1058,7 @@
                     <img id="qris-zoom-custom-img" src="" alt="QRIS Zoom" class="hidden w-full h-auto rounded-lg object-contain">
                     <div id="qris-zoom-canvas" class="w-full h-full flex items-center justify-center"></div>
                 </div>
-                <p class="text-xs font-bold text-emerald-700 mt-3" id="qris-modal-amount">Total: Rp 55.000</p>
+                <p class="text-xs font-bold text-emerald-700 mt-3" id="qris-modal-amount">Total: Rp 0</p>
                 <p class="text-[11px] text-slate-500 mt-1">Screenshot layar ini lalu buka di GoPay / DANA / OVO / Mobile Banking Anda</p>
             </div>
         </div>
@@ -1295,9 +1286,6 @@
             if (!data || data.status !== 'ok') return;
             if (Array.isArray(data.orders)) {
                 orders = data.orders;
-                if (!currentTrackedOrderId && orders.length > 0) {
-                    currentTrackedOrderId = orders[0].id;
-                }
             }
             if (Array.isArray(data.expenses)) {
                 expenses = data.expenses;
@@ -1475,7 +1463,7 @@
 
         const DEFAULT_GDRIVE_QRIS = 'https://drive.google.com/thumbnail?id=1-YPWvzvQ222Eplrl5XnIqnabltA6bDoJ&sz=w1000';
         let selectedCategory = 'SEPATU';
-        let selectedCart = [{ serviceId: 'sepatu-deep-3d', qty: 1, addonExtra: 0 }];
+        let selectedCart = [];
         let selectedPaymentMethod = 'qris';
         let uploadedProofBase64 = '';
         let customQrisImageUrl = localStorage.getItem('ts_custom_qris_url') || DEFAULT_GDRIVE_QRIS;
@@ -1644,7 +1632,7 @@
                 showToast('Selamat datang di Workshop Panel!', 'success');
                 switchView('admin');
             } else {
-                showToast('PIN salah! Gunakan PIN default: 1234', 'error');
+                showToast('PIN salah! Akses ditolak.', 'error');
             }
         }
 
@@ -1657,6 +1645,14 @@
         // ==========================================
         // 4. TESTIMONI PELANGGAN (CAROUSEL & FORM)
         // ==========================================
+        function getTrackingOrderUrl(orderId) {
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            if (baseUrl.startsWith('http')) {
+                return `${baseUrl}?track=${encodeURIComponent(orderId)}`;
+            }
+            return `https://teenageshoes.vercel.app/?track=${encodeURIComponent(orderId)}`;
+        }
+
         function getReviewFormUrl(orderId) {
             const baseUrl = window.location.href.split('#')[0].split('?')[0];
             if (baseUrl.startsWith('http')) {
@@ -1886,12 +1882,7 @@
             if (idx > -1) {
                 selectedCart[idx].qty += delta;
                 if (selectedCart[idx].qty <= 0) {
-                    if (selectedCart.length === 1) {
-                        selectedCart[idx].qty = 1;
-                        showToast('Minimal harus ada 1 paket treatment dipilih.', 'info');
-                    } else {
-                        selectedCart.splice(idx, 1);
-                    }
+                    selectedCart.splice(idx, 1);
                 }
             } else if (delta > 0) {
                 selectedCart.push({ serviceId, qty: delta, addonExtra: 0 });
@@ -1930,28 +1921,35 @@
 
             const cartListEl = document.getElementById('selected-cart-list');
             const cartTotalQtyEl = document.getElementById('selected-cart-total-qty');
-            if (cartTotalQtyEl) cartTotalQtyEl.textContent = `${totalQty} Item`;
+            if (cartTotalQtyEl) {
+                cartTotalQtyEl.textContent = `${totalQty} Item`;
+                cartTotalQtyEl.className = totalQty > 0
+                    ? 'text-[11px] font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full'
+                    : 'text-[11px] font-extrabold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full';
+            }
             if (cartListEl) {
-                cartListEl.innerHTML = detailedItems.map(d => `
-                    <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-emerald-200/80 text-xs">
-                        <div class="min-w-0 pr-2">
-                            <span class="font-bold text-slate-900">${d.displayName}</span>
-                            <span class="text-slate-500 ml-1">(${d.qty}x @ ${formatRupiah(d.unitPrice)})</span>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="font-bold text-emerald-700">${formatRupiah(d.subtotal)}</span>
-                            ${detailedItems.length > 1 ? `
+                if (detailedItems.length === 0) {
+                    cartListEl.innerHTML = `<p class="text-xs text-slate-500 italic py-1">Belum ada paket dipilih. Klik tombol <strong>+ Tambah</strong> pada paket treatment di atas.</p>`;
+                } else {
+                    cartListEl.innerHTML = detailedItems.map(d => `
+                        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-emerald-200/80 text-xs">
+                            <div class="min-w-0 pr-2">
+                                <span class="font-bold text-slate-900">${d.displayName}</span>
+                                <span class="text-slate-500 ml-1">(${d.qty}x @ ${formatRupiah(d.unitPrice)})</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="font-bold text-emerald-700">${formatRupiah(d.subtotal)}</span>
                                 <button type="button" onclick="changeCartQty('${d.service.id}', -99)" class="w-6 h-6 rounded-md hover:bg-rose-50 text-rose-500 hover:text-rose-700 flex items-center justify-center" title="Hapus paket">
                                     <i class="fa-solid fa-xmark"></i>
                                 </button>
-                            ` : ''}
+                            </div>
                         </div>
-                    </div>
-                `).join('');
+                    `).join('');
+                }
             }
 
             const isFreeShipping = deliveryType === 'pickup' && totalQty >= 3;
-            const deliveryFee = deliveryType === 'pickup' ? (isFreeShipping ? 0 : 10000) : 0;
+            const deliveryFee = totalQty === 0 ? 0 : (deliveryType === 'pickup' ? (isFreeShipping ? 0 : 10000) : 0);
             const total = serviceSubtotal + deliveryFee;
 
             const pickupBadge = document.getElementById('pickup-badge-price');
@@ -1967,17 +1965,23 @@
 
             const breakdownEl = document.getElementById('summary-items-breakdown');
             if (breakdownEl) {
-                breakdownEl.innerHTML = detailedItems.map(d => `
-                    <div class="flex justify-between gap-2 text-xs sm:text-sm text-slate-600">
-                        <span>${d.displayName} (${d.qty}x)</span>
-                        <span class="font-medium text-slate-800 shrink-0">${formatRupiah(d.subtotal)}</span>
-                    </div>
-                `).join('');
+                if (detailedItems.length === 0) {
+                    breakdownEl.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada paket treatment yang dipilih.</p>`;
+                } else {
+                    breakdownEl.innerHTML = detailedItems.map(d => `
+                        <div class="flex justify-between gap-2 text-xs sm:text-sm text-slate-600">
+                            <span>${d.displayName} (${d.qty}x)</span>
+                            <span class="font-medium text-slate-800 shrink-0">${formatRupiah(d.subtotal)}</span>
+                        </div>
+                    `).join('');
+                }
             }
 
-            document.getElementById('summary-delivery-price').textContent = deliveryType === 'pickup'
-                ? (isFreeShipping ? 'Gratis (Min. 3 Pasang)' : formatRupiah(deliveryFee))
-                : 'Gratis (Drop Store)';
+            document.getElementById('summary-delivery-price').textContent = totalQty === 0
+                ? 'Rp 0'
+                : (deliveryType === 'pickup'
+                    ? (isFreeShipping ? 'Gratis (Min. 3 Pasang)' : formatRupiah(deliveryFee))
+                    : 'Gratis (Drop Store)');
             document.getElementById('summary-total').textContent = formatRupiah(total);
 
             const rangeBox = document.getElementById('summary-range-note');
@@ -2088,7 +2092,6 @@
                 const match = String(o.id || '').match(/^TS-(\d+)$/i);
                 if (match) {
                     const num = parseInt(match[1], 10);
-                    // Hanya hitung nomor urut berurutan (di bawah 100000 agar tidak bentrok dengan format acak lama jika ada)
                     if (!isNaN(num) && num < 100000 && num > maxSeq) {
                         maxSeq = num;
                     }
@@ -2106,6 +2109,7 @@
             const notes = document.getElementById('cust-notes').value.trim();
             const { combinedServiceName, qty, deliveryType, total } = calculateTotal();
 
+            if (qty === 0 || selectedCart.length === 0) return showToast('Silakan pilih minimal 1 paket treatment terlebih dahulu.', 'error');
             if (!name) return showToast('Mohon isi Nama Lengkap terlebih dahulu.', 'error');
             if (!waRaw || waRaw.length < 9) return showToast('Mohon masukkan nomor WhatsApp aktif.', 'error');
             if (!shoeBrand) return showToast('Mohon isi Merk & Rincian Item.', 'error');
@@ -2152,13 +2156,13 @@
             }
             persistLocalState();
 
-            // Reset Form
+            // Reset Form kembali kosong
             document.getElementById('cust-name').value = '';
             document.getElementById('cust-wa').value = '';
             document.getElementById('shoe-brand').value = '';
             document.getElementById('cust-address').value = '';
             document.getElementById('cust-notes').value = '';
-            selectedCart = [{ serviceId: 'sepatu-deep-3d', qty: 1, addonExtra: 0 }];
+            selectedCart = [];
             uploadedProofBase64 = '';
             document.getElementById('upload-placeholder').classList.remove('hidden');
             document.getElementById('upload-preview-container').classList.add('hidden');
@@ -2175,51 +2179,55 @@
         function searchOrder() {
             const query = document.getElementById('search-order-input').value.trim().toUpperCase();
             if (!query) {
-                showToast('Masukkan Kode Order terlebih dahulu.', 'error');
+                showToast('Masukkan Nomor Tiket terlebih dahulu.', 'error');
                 return;
             }
             const found = orders.find(o => o.id.toUpperCase() === query);
             if (!found) {
-                showToast(`Kode Order "${query}" tidak ditemukan.`, 'error');
+                currentTrackedOrderId = '';
+                renderTrackingView('', query);
+                showToast(`Nomor Tiket "${query}" tidak ditemukan.`, 'error');
                 return;
             }
             currentTrackedOrderId = found.id;
             renderTrackingView(found.id);
         }
 
-        function renderTrackingView(orderId) {
-            const pillsContainer = document.getElementById('recent-order-pills');
-            if (pillsContainer) {
-                if (orders.length === 0) {
-                    pillsContainer.innerHTML = `<span class="text-slate-400 italic">Belum ada pesanan</span>`;
-                } else {
-                    pillsContainer.innerHTML = orders.slice(0, 5).map(o => `
-                        <button onclick="renderTrackingView('${o.id}')" class="px-2.5 py-1 rounded-full font-mono text-xs font-semibold transition-colors ${o.id === orderId ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-                            ${o.id}
-                        </button>
-                    `).join('');
-                }
-            }
-
+        function renderTrackingView(orderId, searchedNotFound = '') {
             const card = document.getElementById('tracking-result-card');
             if (!card) return;
 
-            if (orders.length === 0) {
+            const cleanId = String(orderId || '').trim().toUpperCase();
+            if (!cleanId) {
+                const searchInput = document.getElementById('search-order-input');
+                if (searchInput && !searchedNotFound) searchInput.value = '';
                 card.innerHTML = `
                     <div class="text-center py-10 space-y-3">
-                        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-2xl">
-                            <i class="fa-solid fa-box-open"></i>
+                        <div class="w-14 h-14 rounded-2xl ${searchedNotFound ? 'bg-rose-50 text-rose-500 border border-rose-200' : 'bg-slate-100 text-slate-400'} flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid ${searchedNotFound ? 'fa-circle-exclamation' : 'fa-ticket'}"></i>
                         </div>
-                        <h3 class="font-display font-bold text-base text-slate-800">Belum Ada Data Pesanan</h3>
-                        <p class="text-xs text-slate-500 max-w-sm mx-auto">Silakan buat pesanan terlebih dahulu di menu <strong>Pesan</strong> atau masukkan Kode Order kamu di kolom pencarian atas.</p>
+                        <h3 class="font-display font-bold text-base text-slate-800">
+                            ${searchedNotFound ? `Tiket "${escapeHtml(searchedNotFound)}" Tidak Ditemukan` : 'Masukkan Nomor Tiket Kamu'}
+                        </h3>
+                        <p class="text-xs text-slate-500 max-w-sm mx-auto">
+                            ${searchedNotFound
+                                ? 'Pastikan penulisan kode tiket sudah benar (contoh: TS-00001) atau hubungi admin melalui WhatsApp.'
+                                : 'Demi privasi pelanggan, detail pengerjaan hanya ditampilkan setelah kamu memasukkan <strong>Nomor Tiket (Kode Order)</strong> pada kolom di atas.'}
+                        </p>
                     </div>
                 `;
                 return;
             }
 
-            const order = orders.find(o => o.id === orderId) || orders[0];
+            const order = orders.find(o => o.id.toUpperCase() === cleanId);
+            if (!order) {
+                renderTrackingView('', cleanId);
+                return;
+            }
+
             currentTrackedOrderId = order.id;
-            document.getElementById('search-order-input').value = order.id;
+            const searchInput = document.getElementById('search-order-input');
+            if (searchInput) searchInput.value = order.id;
             const currentStepObj = WORKFLOW_STEPS[order.statusStep] || WORKFLOW_STEPS[0];
 
             card.innerHTML = `
@@ -2551,10 +2559,8 @@
                 const parts = raw.split(/\s*\+\s*/);
                 let parsedAny = false;
                 parts.forEach(part => {
-                    // Lewati segmen Add-on agar tidak dihitung terpisah
                     if (/^add-?on\b/i.test(part.trim())) return;
 
-                    // Bersihkan teks "+ Add-on Rp ..." jika menempel pada nama paket
                     const cleanedPart = part.replace(/\s*\+?\s*add-?on\b[^()]+/gi, '').trim();
                     const match = cleanedPart.match(/^(.*?)\s*\((\d+)x\)$/i);
                     if (match) {
@@ -2584,7 +2590,6 @@
 
             const highestQty = Math.max(...entries.map(e => e[1]));
             const scaleMax = Math.max(TARGET_QTY + 10, highestQty + 5);
-            const targetPct = Math.min(100, Math.round((TARGET_QTY / scaleMax) * 100));
 
             const colWidth = 100;
             const svgWidth = Math.max(entries.length * colWidth, 120);
@@ -2618,33 +2623,27 @@
                                 </linearGradient>
                             </defs>
 
-                            <!-- Garis Grid Horizontal -->
                             <line x1="0" y1="${padTop}" x2="${svgWidth}" y2="${padTop}" stroke="#e2e8f0" stroke-width="1" />
                             <line x1="0" y1="${padTop + plotHeight * 0.5}" x2="${svgWidth}" y2="${padTop + plotHeight * 0.5}" stroke="#e2e8f0" stroke-width="1" />
                             <line x1="0" y1="${padTop + plotHeight}" x2="${svgWidth}" y2="${padTop + plotHeight}" stroke="#cbd5e1" stroke-width="1.5" />
 
-                            <!-- Area di bawah Line -->
                             ${points.length > 1 ? `<polygon points="${areaCoords}" fill="url(#pkgLineArea)" />` : ''}
 
-                            <!-- Diagram Batang (Bar) per Paket -->
                             ${points.map(p => `
                                 <rect x="${p.x - 18}" y="${p.y}" width="36" height="${p.barHeight}" rx="7"
                                       fill="${p.hitTarget ? '#059669' : '#34d399'}" opacity="0.88" />
                             `).join('')}
 
-                            <!-- Garis Target 50 Pcs -->
                             <line x1="0" y1="${targetY}" x2="${svgWidth}" y2="${targetY}" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4" />
                             <rect x="6" y="${Math.max(2, targetY - 17)}" width="94" height="15" rx="4" fill="#ef4444" />
                             <text x="53" y="${Math.max(12, targetY - 7)}" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" font-family="Inter, sans-serif">
                                 TARGET 50 PCS
                             </text>
 
-                            <!-- Garis Tren (Line Chart) -->
                             ${points.length > 1 ? `
                                 <polyline fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylineCoords}" />
                             ` : ''}
 
-                            <!-- Titik & Label Qty -->
                             ${points.map(p => `
                                 <circle cx="${p.x}" cy="${p.y}" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
                                 <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
@@ -2653,7 +2652,6 @@
                             `).join('')}
                         </svg>
 
-                        <!-- Label Nama Paket di Sumbu X -->
                         <div class="grid gap-2 mt-2 pt-2 border-t border-slate-200/80" style="grid-template-columns: repeat(${entries.length}, minmax(0, 1fr));">
                             ${points.map(p => `
                                 <div class="text-center px-1">
@@ -2750,14 +2748,16 @@
             const stepInfo = WORKFLOW_STEPS[stepIdx] || WORKFLOW_STEPS[0];
             const isVerified = stepIdx >= 1;
             const isFinished = stepIdx === 5;
+            const trackUrl = getTrackingOrderUrl(order.id);
             const invoiceLine = isVerified
                 ? `\n🧾 *No. Invoice:* INV-${order.id}\n✅ *Status Pembayaran:* LUNAS / TERVERIFIKASI (${order.paymentMethod})\n💰 *Total:* ${formatRupiah(order.totalAmount)}\n`
                 : '';
+            const trackingLine = `\n🔍 *Pantau Live Progres:*\n${trackUrl}\n`;
             const reviewLine = isFinished
                 ? `\n⭐ *Beri Ulasan & Testimoni:*\nYuk bagikan pengalaman treatment sepatu kamu lewat link berikut:\n${getReviewFormUrl(order.id)}\n`
                 : '';
 
-            const msg = `Halo Kak *${order.customerName}* 👋,\n\nUpdate terbaru dari *TEENAGE SHOES CLEAN* untuk pesanan:\n• Kode Order: *${order.id}*\n• Item: *${order.shoeBrand}* (${order.qty} item)\n• Layanan: ${order.serviceName}${invoiceLine}\n📌 *Status Pengerjaan:*\n*${stepInfo.title}*\n_${stepInfo.desc}_${reviewLine}\nTerima kasih sudah mempercayakan perawatan sepatunya di Teenage Shoes! ✨`;
+            const msg = `Halo Kak *${order.customerName}* 👋,\n\nUpdate terbaru dari *TEENAGE SHOES CLEAN* untuk pesanan:\n• Nomor Tiket: *${order.id}*\n• Item: *${order.shoeBrand}* (${order.qty} item)\n• Layanan: ${order.serviceName}${invoiceLine}\n📌 *Status Pengerjaan:*\n*${stepInfo.title}*\n_${stepInfo.desc}_${trackingLine}${reviewLine}\nTerima kasih sudah mempercayakan perawatan sepatunya di Teenage Shoes! ✨`;
             return `https://wa.me/${order.whatsapp}?text=${encodeURIComponent(msg)}`;
         }
 
@@ -3329,7 +3329,6 @@
 
         // Jalankan inisialisasi saat halaman dimuat
         function initApp() {
-            // Event delegation global agar semua tombol tetap merespons di mobile/desktop
             document.addEventListener('click', function(e) {
                 const adminBtn = e.target.closest('#footer-admin-btn');
                 if (adminBtn) {
@@ -3362,18 +3361,19 @@
 
             try { renderServiceOptions(); } catch (e) { console.error(e); }
             try { calculateTotal(); } catch (e) { console.error(e); }
+            try { initOfficialQRIS(); } catch (e) { console.error(e); }
             try { renderTrackingView(currentTrackedOrderId); } catch (e) { console.error(e); }
             try { renderTestimonialsMarquee(); } catch (e) { console.error(e); }
-            try { initOfficialQRIS(); } catch (e) { console.error(e); }
-            try { updateSheetsStatusPill(); } catch (e) { console.error(e); }
             try { syncFromGoogleSheets(false); } catch (e) { console.error(e); }
-
-            // Cek parameter URL ?review=KODE_ORDER atau ?admin=1
             try {
                 const urlParams = new URLSearchParams(window.location.search);
+                const trackOrderParam = urlParams.get('track');
                 const reviewOrderParam = urlParams.get('review');
                 const adminParam = urlParams.get('admin');
-                if (reviewOrderParam !== null) {
+                if (trackOrderParam) {
+                    currentTrackedOrderId = trackOrderParam.trim().toUpperCase();
+                    switchView('tracking');
+                } else if (reviewOrderParam !== null) {
                     openReviewWithOrder(reviewOrderParam);
                 } else if (adminParam === '1') {
                     openAdminLoginModal();
